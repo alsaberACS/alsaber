@@ -773,172 +773,145 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background dark:bg-[hsl(220,25%,10%)] paper-texture">
-      <header className="border-b border-border bg-background/95 dark:bg-[hsl(220,25%,10%)]/95 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-6 py-4">
-          <nav className="flex items-center justify-between">
-            <div className="font-display text-xl font-semibold tracking-wide text-primary">
-              Dr. Ahmad R. Alsaber
+      <header className="border-b-2 border-primary bg-background/98 dark:bg-[hsl(220,25%,10%)]/98 backdrop-blur-sm sticky top-0 z-50">
+        <div className="max-w-4xl mx-auto px-6 py-3">
+          <div className="flex items-center justify-between">
+            <div className="running-header">
+              Alsaber, A. R. — Academic Portfolio
             </div>
-            <div className="flex items-center gap-6">
-              <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-                <a href="#about" className="hover:text-foreground transition-colors" data-testid="nav-about">About</a>
-                <a href="#education" className="hover:text-foreground transition-colors" data-testid="nav-education">Education</a>
-                <a href="#publications" className="hover:text-foreground transition-colors" data-testid="nav-publications">Publications</a>
-                <a href="#expertise" className="hover:text-foreground transition-colors" data-testid="nav-expertise">Expertise</a>
-                <a href="#contact" className="hover:text-foreground transition-colors" data-testid="nav-contact">Contact</a>
-              </div>
+            <div className="flex items-center gap-4">
+              <nav className="hidden md:flex items-center gap-6 text-xs font-serif font-medium text-muted-foreground uppercase tracking-wide">
+                <a href="#about" className="hover:text-primary transition-colors" data-testid="nav-about">Abstract</a>
+                <a href="#education" className="hover:text-primary transition-colors" data-testid="nav-education">Education</a>
+                <a href="#publications" className="hover:text-primary transition-colors" data-testid="nav-publications">Publications</a>
+                <a href="#expertise" className="hover:text-primary transition-colors" data-testid="nav-expertise">Expertise</a>
+                <a href="#contact" className="hover:text-primary transition-colors" data-testid="nav-contact">Contact</a>
+              </nav>
               {mounted && (
                 <button
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="p-2 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
+                  className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
                   data-testid="button-theme-toggle"
                   aria-label="Toggle theme"
                 >
                   {theme === "dark" ? (
-                    <Sun className="w-5 h-5 text-foreground" />
+                    <Sun className="w-4 h-4 text-foreground" />
                   ) : (
-                    <Moon className="w-5 h-5 text-foreground" />
+                    <Moon className="w-4 h-4 text-foreground" />
                   )}
                 </button>
               )}
             </div>
-          </nav>
+          </div>
         </div>
       </header>
 
       <main>
-        <section className="py-16 md:py-24">
-          <div className="max-w-5xl mx-auto px-6">
-            <div className="journal-border bg-card p-8 md:p-12 rounded-sm">
-              <div className="grid md:grid-cols-[280px_1fr] gap-10 items-start">
+        <section className="py-12 md:py-16">
+          <div className="max-w-4xl mx-auto px-6">
+            <div className="journal-article-header">
+              <p className="text-xs font-serif tracking-[0.2em] uppercase text-muted-foreground mb-4">
+                Curriculum Vitae
+              </p>
+              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-4">
+                Ahmad R. Alsaber, Ph.D.
+              </h1>
+              <p className="font-serif text-lg text-muted-foreground">
+                Statistics and Data Science
+              </p>
+              <p className="font-serif text-sm text-muted-foreground mt-2">
+                American University of Kuwait • Salmiya, Kuwait
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-[200px_1fr] gap-8 items-start mt-8">
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+                className="relative mx-auto md:mx-0"
+              >
+                <div className="w-48 h-60 overflow-hidden border-2 border-primary/30">
+                  <img 
+                    src={profileImage} 
+                    alt="Dr. Ahmad R. Alsaber"
+                    className="w-full h-full object-cover object-top grayscale-[20%]"
+                    data-testid="img-profile"
+                  />
+                </div>
+              </motion.div>
+
+              <div className="space-y-5">
                 <motion.div 
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="relative"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
                 >
-                  <div className="aspect-[3/4] overflow-hidden rounded-sm border border-border shadow-lg">
-                    <img 
-                      src={profileImage} 
-                      alt="Dr. Ahmad R. Alsaber"
-                      className="w-full h-full object-cover object-top"
-                      data-testid="img-profile"
-                    />
-                  </div>
-                  <div className="absolute -bottom-3 -right-3 w-full h-full border-2 border-primary/20 rounded-sm -z-10" />
+                  <h2 className="section-heading">Professional Summary</h2>
+                  <p className="font-serif text-base leading-relaxed text-foreground/90 text-justify">
+                    Accomplished Statistician and Data Scientist with over <strong>15 years of progressive experience</strong> in quantitative analysis, statistical modeling, and applied research across academia, healthcare, and industry.
+                  </p>
                 </motion.div>
 
-                <div className="space-y-6">
-                  <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                  >
-                    <p className="text-sm font-medium tracking-[0.2em] uppercase text-accent mb-2">
-                      Academic Portfolio
-                    </p>
-                    <h1 className="font-display text-4xl md:text-5xl font-semibold text-foreground leading-tight mb-3">
-                      Ahmad R. Alsaber, Ph.D.
-                    </h1>
-                    <p className="font-serif text-xl text-muted-foreground italic">
-                      Statistician & Data Scientist
-                    </p>
-                  </motion.div>
-
-                  <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="flex flex-wrap gap-3"
-                  >
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                >
+                  <h3 className="font-serif text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Research Areas</h3>
+                  <div className="flex flex-wrap gap-2">
                     {["Statistics", "Data Science", "Applied Research", "Healthcare Analytics"].map((tag) => (
                       <span 
                         key={tag}
-                        className="px-3 py-1 text-xs font-medium tracking-wide uppercase bg-primary/10 text-primary border border-primary/20 rounded-sm"
+                        className="px-2 py-1 text-xs font-serif tracking-wide bg-primary/10 text-primary border border-primary/20"
                       >
                         {tag}
                       </span>
                     ))}
-                  </motion.div>
+                  </div>
+                </motion.div>
 
-                  <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="pt-4 border-t border-border"
-                  >
-                    <p className="font-serif text-base leading-relaxed text-foreground/90">
-                      Accomplished Statistician and Data Scientist with over <strong>15 years of progressive experience</strong> in quantitative analysis, statistical modeling, and applied research across academia, healthcare, and industry.
-                    </p>
-                  </motion.div>
-
-                  <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                    className="flex items-center gap-6 pt-2"
-                  >
-                    <a 
-                      href="https://orcid.org/0000-0001-9478-0404" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
-                      data-testid="link-orcid"
-                    >
-                      <span className="font-semibold">ORCID</span>
-                      <ExternalLink className="w-3 h-3" />
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="pt-4 border-t border-border"
+                >
+                  <h3 className="font-serif text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Academic Profiles</h3>
+                  <div className="flex flex-wrap items-center gap-4 text-sm font-serif">
+                    <a href="https://orcid.org/0000-0001-9478-0404" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1" data-testid="link-orcid">
+                      ORCID <ExternalLink className="w-3 h-3" />
                     </a>
-                    <a 
-                      href="https://www.scopus.com/authid/detail.uri?authorId=57204865320" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
-                      data-testid="link-scopus"
-                    >
-                      <span className="font-semibold">Scopus</span>
-                      <ExternalLink className="w-3 h-3" />
+                    <span className="text-border">|</span>
+                    <a href="https://www.scopus.com/authid/detail.uri?authorId=57204865320" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1" data-testid="link-scopus">
+                      Scopus <ExternalLink className="w-3 h-3" />
                     </a>
-                    <a 
-                      href="https://www.webofscience.com/wos/author/rid/LWJ-9862-2024" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
-                      data-testid="link-wos"
-                    >
-                      <span className="font-semibold">Web of Science</span>
-                      <ExternalLink className="w-3 h-3" />
+                    <span className="text-border">|</span>
+                    <a href="https://www.webofscience.com/wos/author/rid/LWJ-9862-2024" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1" data-testid="link-wos">
+                      Web of Science <ExternalLink className="w-3 h-3" />
                     </a>
-                    <a 
-                      href="https://www.linkedin.com/in/ahmad-alsaber-phd-a11b7925/" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
-                      data-testid="link-linkedin"
-                    >
-                      <span className="font-semibold">LinkedIn</span>
-                      <ExternalLink className="w-3 h-3" />
+                    <span className="text-border">|</span>
+                    <a href="https://www.linkedin.com/in/ahmad-alsaber-phd-a11b7925/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1" data-testid="link-linkedin">
+                      LinkedIn <ExternalLink className="w-3 h-3" />
                     </a>
-                  </motion.div>
-                </div>
+                  </div>
+                </motion.div>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="about" className="py-16 bg-muted/30 dark:bg-white/5">
-          <div className="max-w-5xl mx-auto px-6">
-            <div className="academic-divider mb-12">
-              <h2 className="font-display text-2xl font-semibold text-foreground px-4">Abstract</h2>
-            </div>
+        <section id="about" className="py-12 bg-muted/30 dark:bg-white/5">
+          <div className="max-w-4xl mx-auto px-6">
+            <h2 className="section-heading">Abstract</h2>
             
             <motion.div 
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="max-w-3xl mx-auto"
             >
-              <div className="font-serif text-lg leading-relaxed text-foreground/85 space-y-6 text-justify">
+              <div className="font-serif text-base leading-relaxed text-foreground/85 space-y-4 text-justify">
                 <p>
                   Recognized for expertise in assessing data reliability, delivering actionable insights, and documenting complex technical processes with clarity. Skilled in advanced statistical tools and programming languages including <em>SPSS, R, STATA, and Python</em>, with a strong foundation in multivariate analysis, machine learning, and predictive modeling.
                 </p>
