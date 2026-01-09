@@ -772,8 +772,8 @@ export default function Home() {
   const displayedPublications = Object.values(publications).flat().length;
 
   return (
-    <div className="min-h-screen bg-background paper-texture">
-      <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
+    <div className="min-h-screen bg-background dark:bg-[hsl(220,25%,10%)] paper-texture">
+      <header className="border-b border-border bg-background/95 dark:bg-[hsl(220,25%,10%)]/95 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-5xl mx-auto px-6 py-4">
           <nav className="flex items-center justify-between">
             <div className="font-display text-xl font-semibold tracking-wide text-primary">
