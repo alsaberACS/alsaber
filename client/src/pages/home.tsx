@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp } from "lucide-react";
+import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles } from "lucide-react";
 import profileImage from "@assets/AUK-Faculty-KFAS-Grant-Policymaking-Landscape_2_Nero_AI_Image__1767984468744.png";
 
 const publications = {
@@ -1100,7 +1100,234 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="research" className="py-16">
+        <section id="awards" className="py-16">
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="academic-divider mb-12">
+              <h2 className="font-display text-2xl font-semibold text-foreground px-4">Awards & Recognition</h2>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-gradient-to-br from-primary/10 via-accent/5 to-primary/10 border-2 border-primary/20 p-8 rounded-sm"
+              data-testid="award-main"
+            >
+              <div className="flex items-start gap-6">
+                <div className="p-4 bg-primary/20 rounded-full">
+                  <Trophy className="w-8 h-8 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-semibold text-foreground mb-2">
+                    Best Researcher Faculty Intellectual Recognition Award
+                  </h3>
+                  <p className="text-accent font-medium mb-3">American University of Kuwait • 2024</p>
+                  <p className="font-serif text-muted-foreground leading-relaxed">
+                    Honored with the inaugural Faculty Intellectual Recognition award for outstanding research contributions, 
+                    marking the first year this prestigious recognition was established at AUK.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section id="initiatives" className="py-16 bg-muted/30">
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="academic-divider mb-12">
+              <h2 className="font-display text-2xl font-semibold text-foreground px-4">Strategic Initiatives</h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  icon: Brain,
+                  title: "AI Adoption & LLM Deployment",
+                  period: "2024–2025",
+                  items: [
+                    "Led ChatGPT-EDU institutional integration at AUK",
+                    "Developed custom GPTs and AI workflows for faculty, staff, and students",
+                    "Created AI governance protocols and evaluation metrics"
+                  ]
+                },
+                {
+                  icon: Sparkles,
+                  title: "ESG Reporting & Analytics",
+                  period: "2024–2025",
+                  items: [
+                    "Oversaw ESG data collection and reporting",
+                    "Developed automated ESG dashboards",
+                    "Aligned sustainability indicators with institutional goals"
+                  ]
+                },
+                {
+                  icon: Database,
+                  title: "Data Governance & Predictive Analytics",
+                  period: "Ongoing",
+                  items: [
+                    "Designed university-wide data governance policy",
+                    "Built ML models for enrollment forecasting and retention prediction",
+                    "Implemented course performance analytics systems"
+                  ]
+                },
+                {
+                  icon: Award,
+                  title: "Accreditation Leadership",
+                  period: "MSCHE, AACSB, QS",
+                  items: [
+                    "Produced institutional evidence and KPI dashboards",
+                    "Developed strategic assessment metrics",
+                    "Integrated AI-based analytics into accreditation processes"
+                  ]
+                },
+                {
+                  icon: Users,
+                  title: "AUK Data Club",
+                  period: "Founder & Mentor",
+                  items: [
+                    "Guided students to win datathons",
+                    "Mentored students to publish peer-reviewed work",
+                    "Training in ML, data engineering, AI ethics, and research methods"
+                  ]
+                },
+                {
+                  icon: Lightbulb,
+                  title: "Capacity Building Programs",
+                  period: "Ongoing",
+                  items: [
+                    "Faculty training workshops in data analytics and AI adoption",
+                    "Grant writing training and proposal support",
+                    "Cross-institutional research collaborations"
+                  ]
+                }
+              ].map((initiative, index) => (
+                <motion.div
+                  key={initiative.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  className="bg-card border border-border p-6 rounded-sm"
+                  data-testid={`initiative-${index}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-primary/10 rounded-sm shrink-0">
+                      <initiative.icon className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-foreground mb-1">
+                        {initiative.title}
+                      </h3>
+                      <p className="text-sm text-accent font-medium mb-3">{initiative.period}</p>
+                      <ul className="space-y-1">
+                        {initiative.items.map((item, i) => (
+                          <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                            <ChevronRight className="w-3 h-3 mt-1 text-accent shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="py-16">
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="academic-divider mb-12">
+              <h2 className="font-display text-2xl font-semibold text-foreground px-4">Featured Projects</h2>
+            </div>
+
+            <div className="space-y-6">
+              {[
+                {
+                  title: "CHAOS Scale for ADHD Monitoring Study",
+                  client: "Kuwaiti Association for Learning Differences (KALD)",
+                  period: "August 2023 – February 2024",
+                  description: "Led a large-scale cross-sectional validity study assessing ADHD symptoms in 2,600+ school-aged children across Kuwait.",
+                  impact: "Improved local accuracy of ADHD diagnosis by 86%, providing a validated tool for educators, clinicians, and policymakers."
+                },
+                {
+                  title: "Household Energy Consumption Study",
+                  client: "Kuwait Institute for Scientific Research (KISR)",
+                  period: "November 2022 – January 2023",
+                  description: "Conducted a nationwide study analyzing factors driving domestic electricity consumption across all governorates.",
+                  impact: "Insights for targeted energy efficiency strategies and policy planning for Kuwait's energy sustainability."
+                },
+                {
+                  title: "Job Skills Gap in Private Sector",
+                  client: "Kuwait Institute for Scientific Research (KISR)",
+                  period: "July 2022 – September 2022",
+                  description: "Designed and implemented a large-scale survey of 450 private sector companies to assess the gap between higher education outcomes and labor market needs.",
+                  impact: "Delivered an automated, dynamic reporting system to support decision-making and workforce development strategies."
+                },
+                {
+                  title: "Kuwait Vision 2035 Productivity Project",
+                  client: "Kuwait Institute for Scientific Research (KISR)",
+                  period: "February 2021 – June 2021",
+                  description: "Conducted a large-scale economic survey of 1,000 Kuwaiti companies to collect financial and productivity data.",
+                  impact: "Evidence-based insights informing economic foundations of Kuwait Vision 2035 and private sector development."
+                },
+                {
+                  title: "Kuwait Industrial Survey 2018",
+                  client: "Public Authority for Industry (PAI)",
+                  period: "August 2018 – January 2019",
+                  description: "Led a comprehensive study providing an evidence-based overview of Kuwait's economy across four critical sectors.",
+                  impact: "Strategic reference for policymakers and industry leaders in shaping Kuwait's industrial policy and economic vision."
+                },
+                {
+                  title: "Employee Vision & Mission Awareness",
+                  client: "Kuwait Oil Company (KOC)",
+                  period: "June 2018 – September 2018",
+                  description: "Assessed employee motivation, alignment, and sense of purpose within Operations Department in relation to strategic vision.",
+                  impact: "Actionable insights to enhance employee engagement and strengthen alignment with organizational goals."
+                }
+              ].map((project, index) => (
+                <motion.div
+                  key={project.title}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  className="bg-card border border-border p-6 rounded-sm hover:shadow-md transition-shadow"
+                  data-testid={`project-${index}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-3 bg-accent/10 rounded-sm shrink-0 hidden md:block">
+                      <Briefcase className="w-5 h-5 text-accent" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
+                        <div>
+                          <h3 className="font-display text-lg font-semibold text-foreground">
+                            {project.title}
+                          </h3>
+                          <p className="text-sm text-primary font-medium">{project.client}</p>
+                        </div>
+                        <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded shrink-0">
+                          {project.period}
+                        </span>
+                      </div>
+                      <p className="font-serif text-sm text-foreground/80 mb-3">
+                        {project.description}
+                      </p>
+                      <div className="flex items-start gap-2 text-sm">
+                        <span className="font-semibold text-accent shrink-0">Impact:</span>
+                        <span className="text-muted-foreground">{project.impact}</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="research" className="py-16 bg-muted/30">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Research Agenda</h2>
@@ -1136,7 +1363,7 @@ export default function Home() {
                   description: "Publications in reputable peer-reviewed journals with high citation impact."
                 },
                 {
-                  icon: Award,
+                  icon: Building2,
                   title: "Grant Acquisition",
                   description: "Successful track record in securing competitive research funding from major institutions."
                 }
