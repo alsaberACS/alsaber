@@ -209,3 +209,18 @@
 .delay-300 { animation-delay: 0.3s; }
 .delay-400 { animation-delay: 0.4s; }
 .delay-500 { animation-delay: 0.5s; }
+
+.hanging-indent {
+  padding-left: 2rem;
+  text-indent: -2rem;
+}
+
+.publication-entry {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid hsl(var(--border) / 0.5);
+}
+
+.publication-entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
