@@ -925,7 +925,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="py-16 bg-muted/30">
+        <section id="about" className="py-16 bg-muted/30 dark:bg-white/5">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Abstract</h2>
@@ -1019,7 +1019,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="publications" className="py-16 bg-muted/30">
+        <section id="publications" className="py-16 bg-muted/30 dark:bg-white/5">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-8">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Publications</h2>
@@ -1156,7 +1156,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="initiatives" className="py-16 bg-muted/30">
+        <section id="initiatives" className="py-16 bg-muted/30 dark:bg-white/5">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Strategic Initiatives</h2>
@@ -1350,7 +1350,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="research" className="py-16 bg-muted/30">
+        <section id="research" className="py-16 bg-muted/30 dark:bg-white/5">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Research Agenda</h2>
@@ -1419,7 +1419,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="expertise" className="py-16 bg-primary/5">
+        <section id="expertise" className="py-16 bg-primary/5 dark:bg-white/5">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Technical Expertise</h2>
