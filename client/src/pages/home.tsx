@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles } from "lucide-react";
+import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
+import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles, Sun, Moon } from "lucide-react";
 import profileImage from "@assets/AUK-Faculty-KFAS-Grant-Policymaking-Landscape_2_Nero_AI_Image__1767984468744.png";
 
 const publications = {
@@ -757,6 +758,12 @@ export default function Home() {
     "2022": false,
     "2021": false
   });
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const toggleYear = (year: string) => {
     setExpandedYears(prev => ({ ...prev, [year]: !prev[year] }));
@@ -772,12 +779,28 @@ export default function Home() {
             <div className="font-display text-xl font-semibold tracking-wide text-primary">
               Dr. Ahmad R. Alsaber
             </div>
-            <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-              <a href="#about" className="hover:text-foreground transition-colors" data-testid="nav-about">About</a>
-              <a href="#education" className="hover:text-foreground transition-colors" data-testid="nav-education">Education</a>
-              <a href="#publications" className="hover:text-foreground transition-colors" data-testid="nav-publications">Publications</a>
-              <a href="#expertise" className="hover:text-foreground transition-colors" data-testid="nav-expertise">Expertise</a>
-              <a href="#contact" className="hover:text-foreground transition-colors" data-testid="nav-contact">Contact</a>
+            <div className="flex items-center gap-6">
+              <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
+                <a href="#about" className="hover:text-foreground transition-colors" data-testid="nav-about">About</a>
+                <a href="#education" className="hover:text-foreground transition-colors" data-testid="nav-education">Education</a>
+                <a href="#publications" className="hover:text-foreground transition-colors" data-testid="nav-publications">Publications</a>
+                <a href="#expertise" className="hover:text-foreground transition-colors" data-testid="nav-expertise">Expertise</a>
+                <a href="#contact" className="hover:text-foreground transition-colors" data-testid="nav-contact">Contact</a>
+              </div>
+              {mounted && (
+                <button
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  className="p-2 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
+                  data-testid="button-theme-toggle"
+                  aria-label="Toggle theme"
+                >
+                  {theme === "dark" ? (
+                    <Sun className="w-5 h-5 text-foreground" />
+                  ) : (
+                    <Moon className="w-5 h-5 text-foreground" />
+                  )}
+                </button>
+              )}
             </div>
           </nav>
         </div>
