@@ -743,10 +743,10 @@ const publications = {
 };
 
 const publicationMetrics = {
-  hIndex: 11,
-  totalCitations: 472,
+  hIndex: 14,
+  totalCitations: 581,
   totalPublications: 112,
-  wosPublications: 95
+  scopusDocuments: 86
 };
 
 export default function Home() {
@@ -1023,13 +1023,13 @@ export default function Home() {
                   <div className="text-sm text-muted-foreground mt-1">Total Publications</div>
                 </div>
                 <div className="bg-card border border-border p-4 rounded-sm text-center">
-                  <div className="font-display text-3xl font-bold text-primary">{publicationMetrics.wosPublications}</div>
-                  <div className="text-sm text-muted-foreground mt-1">WoS Core Collection</div>
+                  <div className="font-display text-3xl font-bold text-primary">{publicationMetrics.scopusDocuments}</div>
+                  <div className="text-sm text-muted-foreground mt-1">Scopus Documents</div>
                 </div>
               </div>
               
               <p className="text-center text-sm text-muted-foreground font-serif italic">
-                Metrics from Web of Science. Showing {displayedPublications} selected publications below. Click each year to expand.
+                Metrics from Scopus. Showing {displayedPublications} selected publications below. Click each year to expand.
               </p>
             </motion.div>
 
