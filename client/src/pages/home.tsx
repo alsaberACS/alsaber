@@ -828,6 +828,7 @@ export default function Home() {
               <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Abstract</a>
               <a href="#education" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Education</a>
               <a href="#publications" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Publications</a>
+              <a href="#grants" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Grants</a>
               <a href="#expertise" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Expertise</a>
               <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Contact</a>
             </nav>
@@ -1158,7 +1159,152 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="initiatives" className="py-16 bg-white dark:bg-[hsl(220,25%,8%)]">
+        <section id="grants" className="py-16 bg-white dark:bg-[hsl(220,25%,8%)]">
+          <div className="max-w-5xl mx-auto px-4 md:px-6">
+            <div className="academic-divider mb-8 md:mb-12">
+              <h2 className="font-display text-xl md:text-2xl font-semibold text-foreground px-4">Competitive Research Grants</h2>
+            </div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="font-serif text-sm md:text-base text-muted-foreground mb-8 leading-relaxed"
+            >
+              Principal Investigator (PI) or Co-Investigator (Co-I) on competitive research grants and institutional projects:
+            </motion.p>
+
+            <div className="space-y-4">
+              {[
+                {
+                  source: "KFAS External Grant",
+                  year: "2023",
+                  title: "Assessing the relationship between air pollutants and rheumatoid arthritis disease activity score.",
+                  role: "PI",
+                  amount: "7,030"
+                },
+                {
+                  source: "Kuwait University External Grant",
+                  year: "2023",
+                  title: "Studying the impact of social digitalization capabilities on the affective well-being of academics at Kuwaiti universities.",
+                  role: "Co-I",
+                  amount: "4,000"
+                },
+                {
+                  source: "AUK Internal Grant",
+                  year: "2022",
+                  title: "Air quality prediction using neural networks enhanced with Gray Wolf Optimizer during the COVID-19 pandemic: a Kuwait case study.",
+                  role: "PI",
+                  amount: "500"
+                },
+                {
+                  source: "KFAS External Grant",
+                  year: "2025",
+                  title: "Enhancing Government Digital Transformation: Investigating the Role of Personal Skills, Data Literacy, and Digital Entrepreneurship in Improving Public Sector Performance in Kuwait.",
+                  role: "PI",
+                  amount: "4,800"
+                },
+                {
+                  source: "KFAS External Grant",
+                  year: "2025",
+                  title: "Artificially Intelligent Hemodynamics for AAA Growth Modeling.",
+                  role: "Co-I",
+                  collaborator: "PI: Dr. Helmi Temimi, Abdullah Al Salem University",
+                  amount: "9,600"
+                },
+                {
+                  source: "Kuwait University Grant",
+                  year: "2025",
+                  title: "Measuring the prevalence probability of ADHD among male and female students at elementary and middle public schools in Kuwait and its relationship with demographic variables.",
+                  role: "Co-PI",
+                  collaborator: "PI: Dr. Hamad Alaslawi",
+                  projectNo: "RX01/24",
+                  amount: "7,500"
+                },
+                {
+                  source: "Kuwait University Grant",
+                  year: "2025",
+                  title: "Immunohistochemical study on PDGFRA-mutant gastrointestinal stromal tumors (GISTs).",
+                  role: "Co-PI",
+                  collaborator: "PI: Dr. Rola Ali",
+                  projectNo: "MG01/24",
+                  amount: "4,000"
+                },
+                {
+                  source: "AUK Grant",
+                  year: "2025",
+                  title: "The Role of Security in Mobile Payment Platforms in Emerging Markets: A Comparative Study of Gulf States.",
+                  role: "Co-PI",
+                  collaborator: "PI: Sarah AlShamali",
+                  amount: "2,500"
+                },
+                {
+                  source: "AUK Grant",
+                  year: "2025",
+                  title: "Implementing a Trained GPT for Math Tutoring in Math 102: Enhancing Learning Outcomes through AI at AUK.",
+                  role: "Co-PI",
+                  collaborator: "PI: Leen Maher T. Taha",
+                  amount: "500"
+                }
+              ].map((grant, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  className="border-l-4 border-primary/40 pl-4 md:pl-6 py-3 hover:border-primary transition-colors group"
+                  data-testid={`grant-item-${index}`}
+                >
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded">
+                      {grant.source}
+                    </span>
+                    <span className="text-xs font-medium text-muted-foreground">{grant.year}</span>
+                    <span className={`text-xs font-semibold px-2 py-0.5 rounded ${
+                      grant.role === 'PI' 
+                        ? 'bg-accent/20 text-accent' 
+                        : 'bg-muted text-muted-foreground'
+                    }`}>
+                      {grant.role}
+                    </span>
+                  </div>
+                  <p className="font-serif text-sm md:text-base text-foreground leading-relaxed mb-2 group-hover:text-primary/90 transition-colors">
+                    {grant.title}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                    {grant.collaborator && (
+                      <span className="italic">{grant.collaborator}</span>
+                    )}
+                    {grant.projectNo && (
+                      <span>Project No. {grant.projectNo}</span>
+                    )}
+                    <span className="font-semibold text-accent">
+                      KWD {grant.amount}
+                    </span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 }}
+              className="mt-8 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4"
+            >
+              <div className="text-sm text-muted-foreground font-serif">
+                <span className="font-semibold text-foreground">9</span> Competitive Grants
+              </div>
+              <div className="text-sm font-semibold text-accent">
+                Total Funding: KWD 40,430
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section id="initiatives" className="py-16">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Strategic Initiatives</h2>
