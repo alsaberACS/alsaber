@@ -349,3 +349,40 @@
   border-bottom: none;
   padding-bottom: 0;
 }
+
+/* Print styles for PDF generation */
+@media print {
+  header {
+    display: none !important;
+  }
+  
+  .pdf-content {
+    padding-top: 0 !important;
+  }
+  
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: white !important;
+  }
+  
+  * {
+    box-shadow: none !important;
+  }
+  
+  .bg-primary {
+    background-color: hsl(220, 60%, 35%) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}

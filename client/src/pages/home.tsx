@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles, Sun, Moon, Menu, X, Download } from "lucide-react";
 import profileImage from "@assets/AUK-Faculty-KFAS-Grant-Policymaking-Landscape_2_Nero_AI_Image__1767984468744.png";
-import html2pdf from "html2pdf.js";
 
 const publications = {
   "2025": [
@@ -776,7 +775,7 @@ export default function Home() {
   const displayedPublications = Object.values(publications).flat().length;
 
   const handleDownloadPdf = async () => {
-    if (!contentRef.current || isGeneratingPdf) return;
+    if (isGeneratingPdf) return;
     
     setIsGeneratingPdf(true);
     
@@ -786,39 +785,18 @@ export default function Home() {
     });
     
     // Wait for DOM to update
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise(resolve => setTimeout(resolve, 300));
     
-    const element = contentRef.current;
+    // Use browser print dialog which allows saving as PDF
+    window.print();
     
-    const opt = {
-      margin: [0.5, 0.5, 0.5, 0.5] as [number, number, number, number],
-      filename: 'Alsaber_AR_Academic_Portfolio.pdf',
-      image: { type: 'jpeg' as const, quality: 0.98 },
-      html2canvas: { 
-        scale: 2, 
-        useCORS: true,
-        letterRendering: true,
-        logging: false
-      },
-      jsPDF: { 
-        unit: 'in', 
-        format: 'letter', 
-        orientation: 'portrait' as const
-      },
-      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-    };
-    
-    try {
-      await html2pdf().set(opt).from(element).save();
-    } catch (error) {
-      console.error('PDF generation failed:', error);
-    } finally {
-      setIsGeneratingPdf(false);
-      // Collapse back to default state
+    setIsGeneratingPdf(false);
+    // Collapse back to default state after a short delay
+    setTimeout(() => {
       setExpandedYears({
         "2025": true, "2024": false, "2023": false, "2022": false, "2021": false
       });
-    }
+    }, 1000);
   };
 
   return (
