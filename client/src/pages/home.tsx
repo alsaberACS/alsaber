@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
-import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles, Sun, Moon, Menu, X } from "lucide-react";
+import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles, Sun, Moon, Menu, X, Download } from "lucide-react";
 import profileImage from "@assets/AUK-Faculty-KFAS-Grant-Policymaking-Landscape_2_Nero_AI_Image__1767984468744.png";
+import html2pdf from "html2pdf.js";
 
 const publications = {
   "2025": [
@@ -761,6 +762,8 @@ export default function Home() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -771,6 +774,52 @@ export default function Home() {
   };
 
   const displayedPublications = Object.values(publications).flat().length;
+
+  const handleDownloadPdf = async () => {
+    if (!contentRef.current || isGeneratingPdf) return;
+    
+    setIsGeneratingPdf(true);
+    
+    // Expand all publication years for PDF
+    setExpandedYears({
+      "2025": true, "2024": true, "2023": true, "2022": true, "2021": true
+    });
+    
+    // Wait for DOM to update
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    const element = contentRef.current;
+    
+    const opt = {
+      margin: [0.5, 0.5, 0.5, 0.5],
+      filename: 'Alsaber_AR_Academic_Portfolio.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { 
+        scale: 2, 
+        useCORS: true,
+        letterRendering: true,
+        logging: false
+      },
+      jsPDF: { 
+        unit: 'in', 
+        format: 'letter', 
+        orientation: 'portrait' 
+      },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+    
+    try {
+      await html2pdf().set(opt).from(element).save();
+    } catch (error) {
+      console.error('PDF generation failed:', error);
+    } finally {
+      setIsGeneratingPdf(false);
+      // Collapse back to default state
+      setExpandedYears({
+        "2025": true, "2024": false, "2023": false, "2022": false, "2021": false
+      });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white dark:bg-[hsl(220,25%,8%)]">
@@ -789,18 +838,30 @@ export default function Home() {
                 <a href="#contact" className="hover:text-primary transition-colors" data-testid="nav-contact">Contact</a>
               </nav>
               {mounted && (
-                <button
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
-                  data-testid="button-theme-toggle"
-                  aria-label="Toggle theme"
-                >
-                  {theme === "dark" ? (
-                    <Sun className="w-4 h-4 text-foreground" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-foreground" />
-                  )}
-                </button>
+                <>
+                  <button
+                    onClick={handleDownloadPdf}
+                    disabled={isGeneratingPdf}
+                    className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors disabled:opacity-50"
+                    data-testid="button-download-pdf"
+                    aria-label="Download PDF"
+                    title="Download Portfolio PDF"
+                  >
+                    <Download className={`w-4 h-4 text-foreground ${isGeneratingPdf ? 'animate-pulse' : ''}`} />
+                  </button>
+                  <button
+                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
+                    data-testid="button-theme-toggle"
+                    aria-label="Toggle theme"
+                  >
+                    {theme === "dark" ? (
+                      <Sun className="w-4 h-4 text-foreground" />
+                    ) : (
+                      <Moon className="w-4 h-4 text-foreground" />
+                    )}
+                  </button>
+                </>
               )}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -836,6 +897,7 @@ export default function Home() {
         )}
       </header>
 
+      <div ref={contentRef} className="pdf-content">
       <main>
         <section className="py-8 md:py-16">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
@@ -1684,7 +1746,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-border py-8 bg-card">
+      <footer className="border-t border-border py-8 bg-white dark:bg-[hsl(220,25%,8%)]">
         <div className="max-w-5xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
             <div className="font-serif italic">
@@ -1697,6 +1759,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
