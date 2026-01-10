@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles, Sun, Moon, Menu, X, Download } from "lucide-react";
 import profileImage from "@assets/AUK-Faculty-KFAS-Grant-Policymaking-Landscape_2_Nero_AI_Image__1767984468744.png";
+import { saveAs } from 'file-saver';
 
 const publications = {
   "2025": [
@@ -773,22 +774,89 @@ export default function Home() {
 
   const displayedPublications = Object.values(publications).flat().length;
 
-  const handleDownloadPdf = () => {
-    // Expand all publication years for PDF
-    setExpandedYears({
-      "2025": true, "2024": true, "2023": true, "2022": true, "2021": true
-    });
-    
-    // Wait for DOM to update then print
-    setTimeout(() => {
-      window.print();
-      // Collapse back after printing
-      setTimeout(() => {
-        setExpandedYears({
-          "2025": true, "2024": false, "2023": false, "2022": false, "2021": false
-        });
-      }, 500);
-    }, 300);
+  const handleDownloadWord = () => {
+    // Generate Word document content
+    const allPubs = Object.entries(publications).flatMap(([year, pubs]) => 
+      pubs.map(pub => `<p style="margin-left: 0.5in; text-indent: -0.5in; margin-bottom: 12pt;">${pub.authors} (${year}). ${pub.title}. <i>${pub.journal}</i>. https://doi.org/${pub.doi}</p>`)
+    ).join('');
+
+    const grants = [
+      { source: "KFAS External Grant", year: "2023", title: "Assessing the relationship between air pollutants and rheumatoid arthritis disease activity score.", role: "PI", amount: "7,030" },
+      { source: "Kuwait University External Grant", year: "2023", title: "Studying the impact of social digitalization capabilities on the affective well-being of academics at Kuwaiti universities.", role: "Co-I", amount: "4,000" },
+      { source: "AUK Internal Grant", year: "2022", title: "Air quality prediction using neural networks enhanced with Gray Wolf Optimizer during the COVID-19 pandemic.", role: "PI", amount: "500" },
+      { source: "KFAS External Grant", year: "2025", title: "Enhancing Government Digital Transformation: Investigating the Role of Personal Skills, Data Literacy, and Digital Entrepreneurship.", role: "PI", amount: "4,800" },
+      { source: "KFAS External Grant", year: "2025", title: "Artificially Intelligent Hemodynamics for AAA Growth Modeling.", role: "Co-I", amount: "9,600" },
+      { source: "Kuwait University Grant", year: "2025", title: "Measuring the prevalence probability of ADHD among students in Kuwait.", role: "Co-PI", amount: "7,500" },
+      { source: "Kuwait University Grant", year: "2025", title: "Immunohistochemical study on PDGFRA-mutant gastrointestinal stromal tumors.", role: "Co-PI", amount: "4,000" },
+      { source: "AUK Grant", year: "2025", title: "The Role of Security in Mobile Payment Platforms in Emerging Markets.", role: "Co-PI", amount: "2,500" },
+      { source: "AUK Grant", year: "2025", title: "Implementing a Trained GPT for Math Tutoring in Math 102.", role: "Co-PI", amount: "500" }
+    ];
+
+    const grantsHtml = grants.map(g => 
+      `<p style="margin-bottom: 8pt;"><b>${g.source} (${g.year})</b> - ${g.role}<br/>${g.title}<br/>KWD ${g.amount}</p>`
+    ).join('');
+
+    const htmlContent = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <meta charset="utf-8">
+        <title>Ahmad R. Alsaber - Academic Portfolio</title>
+        <style>
+          body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; margin: 1in; }
+          h1 { font-size: 18pt; text-align: center; margin-bottom: 6pt; }
+          h2 { font-size: 14pt; border-bottom: 1px solid #1e3a5f; padding-bottom: 4pt; margin-top: 18pt; margin-bottom: 12pt; color: #1e3a5f; }
+          h3 { font-size: 12pt; margin-top: 12pt; }
+          p { margin-bottom: 6pt; text-align: justify; }
+          .center { text-align: center; }
+          .contact { text-align: center; font-size: 10pt; margin-bottom: 18pt; }
+        </style>
+      </head>
+      <body>
+        <h1>Ahmad R. Alsaber, Ph.D.</h1>
+        <p class="center"><b>Statistics and Data Science</b></p>
+        <p class="contact">
+          College of Business and Economics, American University of Kuwait<br/>
+          15 Salem Al Mubarak St, Salmiya, Kuwait<br/>
+          Email: aalsaber@auk.edu.kw | ORCID: 0000-0001-9478-0404
+        </p>
+
+        <h2>Professional Summary</h2>
+        <p>Accomplished Statistician and Data Scientist with over 15 years of progressive experience in quantitative analysis, statistical modeling, and applied research across academia, healthcare, and industry. Currently serving as Assistant Professor of Statistics and Director of Institutional Effectiveness and Planning at American University of Kuwait.</p>
+
+        <h2>Education</h2>
+        <p><b>Ph.D. in Statistics</b> — University of Leeds, UK (2019)<br/>
+        Thesis: Statistical Methods for Rheumatoid Arthritis Studies in Kuwait</p>
+        <p><b>M.Sc. in Applied Statistics</b> — California State University, Long Beach (2014)</p>
+        <p><b>B.Sc. in Statistics</b> — Kuwait University (2008)</p>
+
+        <h2>Research Metrics (Scopus)</h2>
+        <p>H-index: 14 | Total Citations: 581 | Total Publications: 112</p>
+
+        <h2>Publications (APA 7th Edition)</h2>
+        ${allPubs}
+
+        <h2>Competitive Research Grants</h2>
+        <p>Total Funding: KWD 40,430</p>
+        ${grantsHtml}
+
+        <h2>Awards & Recognition</h2>
+        <p><b>Best Researcher Faculty Intellectual Recognition Award</b><br/>
+        American University of Kuwait, 2024</p>
+
+        <h2>Research Areas</h2>
+        <p>Biostatistics & Epidemiology • Machine Learning & AI • Environmental Health Statistics • Bayesian Methods • Clinical Trials • Time Series Analysis</p>
+
+        <h2>Technical Skills</h2>
+        <p><b>Languages:</b> R, Python, SAS, SPSS, Stata, SQL, Julia</p>
+        <p><b>Machine Learning:</b> TensorFlow, PyTorch, Scikit-learn, XGBoost</p>
+        <p><b>Visualization:</b> Tableau, Power BI, ggplot2, Plotly, D3.js</p>
+
+      </body>
+      </html>
+    `;
+
+    const blob = new Blob([htmlContent], { type: 'application/msword' });
+    saveAs(blob, 'Alsaber_AR_Academic_Portfolio.doc');
   };
 
   return (
@@ -810,11 +878,11 @@ export default function Home() {
               {mounted && (
                 <>
                   <button
-                    onClick={handleDownloadPdf}
+                    onClick={handleDownloadWord}
                     className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors print:hidden"
-                    data-testid="button-download-pdf"
-                    aria-label="Download PDF"
-                    title="Download Portfolio PDF"
+                    data-testid="button-download-word"
+                    aria-label="Download Word Document"
+                    title="Download Portfolio (Word)"
                   >
                     <Download className="w-4 h-4 text-foreground" />
                   </button>
