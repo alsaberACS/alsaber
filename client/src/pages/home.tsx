@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
-import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles, Sun, Moon } from "lucide-react";
+import { GraduationCap, BookOpen, Award, Mail, Linkedin, Globe, ChevronRight, FileText, BarChart3, Database, Code, ExternalLink, ChevronDown, ChevronUp, TrendingUp, Trophy, Briefcase, Lightbulb, Users, Brain, Building2, Sparkles, Sun, Moon, Menu, X } from "lucide-react";
 import profileImage from "@assets/AUK-Faculty-KFAS-Grant-Policymaking-Landscape_2_Nero_AI_Image__1767984468744.png";
 
 const publications = {
@@ -760,6 +760,7 @@ export default function Home() {
   });
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -774,12 +775,12 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background dark:bg-[hsl(220,25%,10%)] paper-texture">
       <header className="border-b-2 border-primary bg-background/98 dark:bg-[hsl(220,25%,10%)]/98 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-6 py-3">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 py-2 md:py-3">
           <div className="flex items-center justify-between">
-            <div className="running-header">
-              Alsaber, A. R. — Academic Portfolio
+            <div className="running-header text-[10px] md:text-xs">
+              Alsaber, A. R.
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 md:gap-4">
               <nav className="hidden md:flex items-center gap-6 text-xs font-serif font-medium text-muted-foreground uppercase tracking-wide">
                 <a href="#about" className="hover:text-primary transition-colors" data-testid="nav-about">Abstract</a>
                 <a href="#education" className="hover:text-primary transition-colors" data-testid="nav-education">Education</a>
@@ -801,37 +802,65 @@ export default function Home() {
                   )}
                 </button>
               )}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="md:hidden p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
+                data-testid="button-mobile-menu"
+                aria-label="Toggle menu"
+              >
+                {mobileMenuOpen ? (
+                  <X className="w-4 h-4 text-foreground" />
+                ) : (
+                  <Menu className="w-4 h-4 text-foreground" />
+                )}
+              </button>
             </div>
           </div>
         </div>
+        {mobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden border-t border-border bg-card dark:bg-[hsl(220,25%,12%)]"
+          >
+            <nav className="flex flex-col px-4 py-3 space-y-3 text-sm font-serif text-muted-foreground">
+              <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Abstract</a>
+              <a href="#education" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Education</a>
+              <a href="#publications" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Publications</a>
+              <a href="#expertise" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Expertise</a>
+              <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Contact</a>
+            </nav>
+          </motion.div>
+        )}
       </header>
 
       <main>
-        <section className="py-12 md:py-16">
-          <div className="max-w-4xl mx-auto px-6">
-            <div className="journal-article-header">
-              <p className="text-xs font-serif tracking-[0.2em] uppercase text-muted-foreground mb-4">
+        <section className="py-8 md:py-16">
+          <div className="max-w-4xl mx-auto px-4 md:px-6">
+            <div className="journal-article-header py-6 md:py-8">
+              <p className="text-[10px] md:text-xs font-serif tracking-[0.15em] md:tracking-[0.2em] uppercase text-muted-foreground mb-3 md:mb-4">
                 Curriculum Vitae
               </p>
-              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-4">
+              <h1 className="font-display text-2xl md:text-4xl font-bold text-foreground leading-tight mb-3 md:mb-4">
                 Ahmad R. Alsaber, Ph.D.
               </h1>
-              <p className="font-serif text-lg text-muted-foreground">
+              <p className="font-serif text-base md:text-lg text-muted-foreground">
                 Statistics and Data Science
               </p>
-              <p className="font-serif text-sm text-muted-foreground mt-2">
+              <p className="font-serif text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">
                 American University of Kuwait • Salmiya, Kuwait
               </p>
             </div>
             
-            <div className="grid md:grid-cols-[200px_1fr] gap-8 items-start mt-8">
+            <div className="grid md:grid-cols-[200px_1fr] gap-6 md:gap-8 items-start mt-6 md:mt-8">
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
                 className="relative mx-auto md:mx-0"
               >
-                <div className="w-48 h-60 overflow-hidden border-2 border-primary/30">
+                <div className="w-32 h-40 md:w-48 md:h-60 overflow-hidden border-2 border-primary/30">
                   <img 
                     src={profileImage} 
                     alt="Dr. Ahmad R. Alsaber"
@@ -841,14 +870,14 @@ export default function Home() {
                 </div>
               </motion.div>
 
-              <div className="space-y-5">
+              <div className="space-y-4 md:space-y-5">
                 <motion.div 
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                 >
                   <h2 className="section-heading">Professional Summary</h2>
-                  <p className="font-serif text-base leading-relaxed text-foreground/90 text-justify">
+                  <p className="font-serif text-sm md:text-base leading-relaxed text-foreground/90 text-justify">
                     Accomplished Statistician and Data Scientist with over <strong>15 years of progressive experience</strong> in quantitative analysis, statistical modeling, and applied research across academia, healthcare, and industry.
                   </p>
                 </motion.div>
@@ -877,8 +906,8 @@ export default function Home() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="pt-4 border-t border-border"
                 >
-                  <h3 className="font-serif text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">Academic Profiles</h3>
-                  <div className="flex flex-wrap items-center gap-4 text-sm font-serif">
+                  <h3 className="font-serif text-xs md:text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-2 md:mb-3">Academic Profiles</h3>
+                  <div className="flex flex-wrap items-center gap-2 md:gap-4 text-xs md:text-sm font-serif">
                     <a href="https://orcid.org/0000-0001-9478-0404" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline flex items-center gap-1" data-testid="link-orcid">
                       ORCID <ExternalLink className="w-3 h-3" />
                     </a>
@@ -901,8 +930,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="py-12 bg-muted/30 dark:bg-white/5">
-          <div className="max-w-4xl mx-auto px-6">
+        <section id="about" className="py-8 md:py-12 bg-muted/30 dark:bg-white/5">
+          <div className="max-w-4xl mx-auto px-4 md:px-6">
             <h2 className="section-heading">Abstract</h2>
             
             <motion.div 
