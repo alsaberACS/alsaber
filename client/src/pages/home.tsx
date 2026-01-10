@@ -850,7 +850,10 @@ export default function Home() {
                 Statistics and Data Science
               </p>
               <p className="font-serif text-xs md:text-sm text-muted-foreground mt-1 md:mt-2">
-                American University of Kuwait • Salmiya, Kuwait
+                College of Business and Economics, American University of Kuwait
+              </p>
+              <p className="font-serif text-xs md:text-sm text-muted-foreground mt-1">
+                15 Salem Al Mubarak St, Salmiya, Kuwait
               </p>
             </div>
             
@@ -1658,12 +1661,12 @@ export default function Home() {
               
               <div className="flex flex-wrap justify-center gap-4">
                 <a 
-                  href="mailto:alsaber@acs-kw.com"
+                  href="mailto:aalsaber@auk.edu.kw"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-background text-foreground rounded-sm font-medium hover:shadow-lg transition-all duration-300"
                   data-testid="button-email"
                 >
                   <Mail className="w-4 h-4" />
-                  alsaber@acs-kw.com
+                  aalsaber@auk.edu.kw
                 </a>
                 <a 
                   href="https://www.linkedin.com/in/ahmad-alsaber-phd-a11b7925/"
