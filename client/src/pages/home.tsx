@@ -773,8 +773,8 @@ export default function Home() {
   const displayedPublications = Object.values(publications).flat().length;
 
   return (
-    <div className="min-h-screen bg-background dark:bg-[hsl(220,25%,10%)] paper-texture">
-      <header className="border-b-2 border-primary bg-background/98 dark:bg-[hsl(220,25%,10%)]/98 backdrop-blur-sm sticky top-0 z-50">
+    <div className="min-h-screen bg-white dark:bg-[hsl(220,25%,8%)]">
+      <header className="border-b-2 border-primary bg-white/98 dark:bg-[hsl(220,25%,8%)]/98 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 md:px-6 py-2 md:py-3">
           <div className="flex items-center justify-between">
             <div className="running-header text-[10px] md:text-xs">
@@ -822,7 +822,7 @@ export default function Home() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border bg-card dark:bg-[hsl(220,25%,12%)]"
+            className="md:hidden border-t border-border bg-white dark:bg-[hsl(220,25%,8%)]"
           >
             <nav className="flex flex-col px-4 py-3 space-y-3 text-sm font-serif text-muted-foreground">
               <a href="#about" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors uppercase tracking-wide">Abstract</a>
@@ -930,7 +930,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="py-8 md:py-12 bg-muted/30 dark:bg-white/5">
+        <section id="about" className="py-8 md:py-12 bg-white dark:bg-[hsl(220,25%,8%)]">
           <div className="max-w-4xl mx-auto px-4 md:px-6">
             <h2 className="section-heading">Abstract</h2>
             
@@ -1021,7 +1021,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="publications" className="py-16 bg-muted/30 dark:bg-white/5">
+        <section id="publications" className="py-16 bg-white dark:bg-[hsl(220,25%,8%)]">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-8">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Publications</h2>
@@ -1158,7 +1158,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="initiatives" className="py-16 bg-muted/30 dark:bg-white/5">
+        <section id="initiatives" className="py-16 bg-white dark:bg-[hsl(220,25%,8%)]">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Strategic Initiatives</h2>
@@ -1352,7 +1352,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="research" className="py-16 bg-muted/30 dark:bg-white/5">
+        <section id="research" className="py-16 bg-white dark:bg-[hsl(220,25%,8%)]">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Research Agenda</h2>
@@ -1421,7 +1421,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="expertise" className="py-16 bg-primary/5 dark:bg-white/5">
+        <section id="expertise" className="py-16 bg-white dark:bg-[hsl(220,25%,8%)]">
           <div className="max-w-5xl mx-auto px-6">
             <div className="academic-divider mb-12">
               <h2 className="font-display text-2xl font-semibold text-foreground px-4">Technical Expertise</h2>
