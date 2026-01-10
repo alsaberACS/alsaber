@@ -876,29 +876,18 @@ export default function Home() {
                 <a href="#contact" className="hover:text-primary transition-colors" data-testid="nav-contact">Contact</a>
               </nav>
               {mounted && (
-                <>
-                  <button
-                    onClick={handleDownloadWord}
-                    className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors print:hidden"
-                    data-testid="button-download-word"
-                    aria-label="Download Word Document"
-                    title="Download Portfolio (Word)"
-                  >
-                    <Download className="w-4 h-4 text-foreground" />
-                  </button>
-                  <button
-                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                    className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
-                    data-testid="button-theme-toggle"
-                    aria-label="Toggle theme"
-                  >
-                    {theme === "dark" ? (
-                      <Sun className="w-4 h-4 text-foreground" />
-                    ) : (
-                      <Moon className="w-4 h-4 text-foreground" />
-                    )}
-                  </button>
-                </>
+                <button
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors"
+                  data-testid="button-theme-toggle"
+                  aria-label="Toggle theme"
+                >
+                  {theme === "dark" ? (
+                    <Sun className="w-4 h-4 text-foreground" />
+                  ) : (
+                    <Moon className="w-4 h-4 text-foreground" />
+                  )}
+                </button>
               )}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
