@@ -775,7 +775,7 @@ export default function Home() {
   const displayedPublications = Object.values(publications).flat().length;
 
   const handleDownloadPdf = async () => {
-    if (isGeneratingPdf) return;
+    if (isGeneratingPdf || !contentRef.current) return;
     
     setIsGeneratingPdf(true);
     
@@ -785,14 +785,67 @@ export default function Home() {
     });
     
     // Wait for DOM to update
-    await new Promise(resolve => setTimeout(resolve, 300));
+    await new Promise(resolve => setTimeout(resolve, 500));
     
-    // Use browser print dialog which allows saving as PDF
-    window.print();
+    // Create a new window with the content for printing
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      setIsGeneratingPdf(false);
+      alert('Please allow popups to download the PDF');
+      return;
+    }
     
-    setIsGeneratingPdf(false);
-    // Collapse back to default state after a short delay
+    const content = contentRef.current.innerHTML;
+    
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Alsaber, A. R. — Academic Portfolio</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        <style>
+          * { margin: 0; padding: 0; box-sizing: border-box; }
+          body { 
+            font-family: 'Source Serif 4', Georgia, serif; 
+            line-height: 1.6; 
+            color: #1a2234;
+            background: white;
+            padding: 0.5in;
+          }
+          h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; }
+          h1 { font-size: 24pt; margin-bottom: 8px; }
+          h2 { font-size: 16pt; margin-bottom: 12px; border-bottom: 2px solid #1e3a5f; padding-bottom: 4px; }
+          h3 { font-size: 12pt; }
+          p { margin-bottom: 8px; font-size: 10pt; }
+          section { margin-bottom: 24px; page-break-inside: avoid; }
+          img { max-width: 150px; height: auto; }
+          a { color: #1e3a5f; text-decoration: none; }
+          .hanging-indent { padding-left: 2em; text-indent: -2em; }
+          .grid { display: flex; flex-wrap: wrap; gap: 16px; }
+          .text-primary { color: #1e3a5f; }
+          .text-accent { color: #722f37; }
+          .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+          .font-serif { font-family: 'Source Serif 4', Georgia, serif; }
+          svg { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+          @media print {
+            body { padding: 0; }
+            section { page-break-inside: avoid; }
+          }
+        </style>
+      </head>
+      <body>
+        ${content}
+      </body>
+      </html>
+    `);
+    
+    printWindow.document.close();
+    
+    // Wait for content to load
     setTimeout(() => {
+      printWindow.print();
+      printWindow.close();
+      setIsGeneratingPdf(false);
       setExpandedYears({
         "2025": true, "2024": false, "2023": false, "2022": false, "2021": false
       });
