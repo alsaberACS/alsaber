@@ -761,7 +761,6 @@ export default function Home() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -774,60 +773,22 @@ export default function Home() {
 
   const displayedPublications = Object.values(publications).flat().length;
 
-  const handleDownloadPdf = async () => {
-    if (isGeneratingPdf || !contentRef.current) return;
-    
-    setIsGeneratingPdf(true);
-    
+  const handleDownloadPdf = () => {
     // Expand all publication years for PDF
     setExpandedYears({
       "2025": true, "2024": true, "2023": true, "2022": true, "2021": true
     });
     
-    // Wait for DOM to update
-    await new Promise(resolve => setTimeout(resolve, 600));
-    
-    try {
-      const html2pdfLib = await import('html2pdf.js');
-      const html2pdf = html2pdfLib.default;
-      
-      const element = contentRef.current;
-      const worker = html2pdf();
-      
-      worker
-        .set({
-          margin: 10,
-          filename: 'Alsaber_AR_Academic_Portfolio.pdf',
-          image: { type: 'jpeg', quality: 0.95 },
-          html2canvas: { 
-            scale: 1.5,
-            useCORS: true,
-            allowTaint: true,
-            scrollY: 0,
-            windowHeight: element.scrollHeight
-          },
-          jsPDF: { 
-            unit: 'mm', 
-            format: 'a4', 
-            orientation: 'portrait'
-          },
-          pagebreak: { mode: 'css', before: '.page-break' }
-        })
-        .from(element)
-        .save()
-        .then(() => {
-          setIsGeneratingPdf(false);
-          setExpandedYears({
-            "2025": true, "2024": false, "2023": false, "2022": false, "2021": false
-          });
+    // Wait for DOM to update then print
+    setTimeout(() => {
+      window.print();
+      // Collapse back after printing
+      setTimeout(() => {
+        setExpandedYears({
+          "2025": true, "2024": false, "2023": false, "2022": false, "2021": false
         });
-    } catch (error) {
-      console.error('PDF generation failed:', error);
-      setIsGeneratingPdf(false);
-      setExpandedYears({
-        "2025": true, "2024": false, "2023": false, "2022": false, "2021": false
-      });
-    }
+      }, 500);
+    }, 300);
   };
 
   return (
@@ -850,13 +811,12 @@ export default function Home() {
                 <>
                   <button
                     onClick={handleDownloadPdf}
-                    disabled={isGeneratingPdf}
-                    className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors disabled:opacity-50"
+                    className="p-1.5 rounded-sm border border-border bg-card hover:bg-muted transition-colors print:hidden"
                     data-testid="button-download-pdf"
                     aria-label="Download PDF"
                     title="Download Portfolio PDF"
                   >
-                    <Download className={`w-4 h-4 text-foreground ${isGeneratingPdf ? 'animate-pulse' : ''}`} />
+                    <Download className="w-4 h-4 text-foreground" />
                   </button>
                   <button
                     onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
